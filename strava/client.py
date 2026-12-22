@@ -18,7 +18,8 @@ Responsibilities:
   empty page.
 
 The API host is configurable via ``settings.STRAVA_API_BASE_URL`` — Strava's
-replacement host becomes available 2027-01-04 and mandatory 2027-06-01.
+replacement host (``https://v3.api.strava.com``) becomes available in early
+2027, date not yet announced; keep the default until then.
 """
 
 from __future__ import annotations

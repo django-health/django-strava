@@ -17,8 +17,10 @@ except the OAuth connection itself.
 * Rate limits (default): 200 requests/15 min & 2,000/day overall; 100/15 min &
   1,000/day for reads. Doubled after the 10-athlete upgrade. The client retries
   429s and exposes the latest `X-RateLimit-*` headers.
-* The API host moves to a new domain in 2027 (available 2027-01-04, mandatory
-  2027-06-01). Set `STRAVA_API_BASE_URL` to cut over without a code change.
+* The API host moves to `https://v3.api.strava.com` in 2027. Strava has not
+  yet announced when it becomes available (the earlier `api-v3.strava.com` /
+  2027-01-04 plan was withdrawn), so keep the default for now. Once it is live,
+  set `STRAVA_API_BASE_URL` to cut over without a code change.
 * Auth uses `Authorization: Bearer` headers and the new `POST /oauth/revoke`
   endpoint exclusively — nothing here depends on the transports retired in 2027.
 
