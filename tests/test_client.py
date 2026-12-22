@@ -162,8 +162,8 @@ def test_get_activity_streams_params(connection):
 @respx.mock
 def test_base_url_override_via_settings(connection, settings):
     # The 2027 host cutover: settings.STRAVA_API_BASE_URL wins over the default.
-    settings.STRAVA_API_BASE_URL = "https://api-v3.strava.com"
-    route = respx.get("https://api-v3.strava.com/athlete").mock(
+    settings.STRAVA_API_BASE_URL = "https://v3.api.strava.com"
+    route = respx.get("https://v3.api.strava.com/athlete").mock(
         return_value=Response(200, json={})
     )
     with StravaClient(connection) as client:

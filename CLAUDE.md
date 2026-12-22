@@ -12,11 +12,14 @@ It mirrors the architecture of the sister repo `django-google-health`
   schema. Canonical changelog: https://developers.strava.com/docs/changelog/
 * Standard tier, self-upgraded to 10 athletes, is what this app targets. The
   owning Strava account needs an active subscription for API access.
-* A new API host arrives 2027-01-04 (mandatory 2027-06-01). The exact
-  hostname was ambiguous in the announcement (`api-v3.strava.com` vs
-  `www.api-v3.strava.com`) — verify against the changelog before flipping the
-  `API_BASE_URL` default in `strava/constants.py`; until then deployments use
-  `settings.STRAVA_API_BASE_URL`.
+* A new API host is coming: `https://v3.api.strava.com`. Strava's 2026-12
+  email withdrew the June announcement (`https://api-v3.strava.com`, available
+  2027-01-04): that hostname will never exist and requests to it fail. The new
+  host's availability date is unannounced ("early 2027"), and the old
+  2027-06-01 mandatory date is unconfirmed (Strava promised a longer window).
+  Stay on `www.strava.com/api/v3` until Strava confirms the date; then flip
+  the `API_BASE_URL` default in `strava/constants.py` (deployments can cut
+  over earlier with `settings.STRAVA_API_BASE_URL`).
 * No PKCE — token exchange always needs `client_secret`. Refresh tokens
   rotate on every grant; always persist the returned one. Access tokens live
   6 hours.
